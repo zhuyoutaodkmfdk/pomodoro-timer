@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="drag-region"></div>
+    <div class="modes">
+      <button class="mode-btn active" data-mode="work" data-time="25">专注</button>
+      <button class="mode-btn" data-mode="short" data-time="5">短休</button>
+      <button class="mode-btn" data-mode="long" data-time="15">长休</button>
+    </div>
+
+    <div class="timer">
+      <svg class="progress-ring" width="240" height="240">
+        <circle class="progress-ring-bg" cx="120" cy="120" r="100" />
+        <circle class="progress-ring-fill" cx="120" cy="120" r="100" />
+      </svg>
+      <div class="time-display">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn primary" id="toggleBtn">开始</button>
+      <button class="control-btn secondary" id="resetBtn">重置</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="todayCount">0</span>
+        <span class="stat-label">今日番茄</span>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <h3>当前任务</h3>
+      <input type="text" id="taskInput" placeholder="输入任务名称..." />
+    </div>
+  </div>
+
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

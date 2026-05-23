@@ -1,0 +1,226 @@
+:root {
+  --bg: #1e1e2e;
+  --surface: #313244;
+  --text: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --accent: #f38ba8;
+  --accent-hover: #f5a3b8;
+  --short: #a6e3a1;
+  --long: #89b4fa;
+  --ring-bg: #45475a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  height: 100vh;
+}
+
+.drag-region {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  -webkit-app-region: drag;
+  z-index: 0;
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  z-index: 1;
+}
+
+.mode-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 1;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+  background: #3e3f52;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: #1e1e2e;
+}
+
+.mode-btn.active[data-mode="short"] {
+  background: var(--short);
+}
+
+.mode-btn.active[data-mode="long"] {
+  background: var(--long);
+}
+
+.timer {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 28px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg,
+.progress-ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.progress-ring-bg {
+  stroke: var(--ring-bg);
+}
+
+.progress-ring-fill {
+  stroke: var(--accent);
+  stroke-dasharray: 628;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+.timer[data-mode="short"] .progress-ring-fill {
+  stroke: var(--short);
+}
+
+.timer[data-mode="long"] .progress-ring-fill {
+  stroke: var(--long);
+}
+
+.time-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 56px;
+  font-weight: 200;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  z-index: 1;
+}
+
+.control-btn {
+  padding: 10px 32px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  z-index: 1;
+}
+
+.control-btn:active {
+  transform: scale(0.96);
+}
+
+.control-btn.primary {
+  background: var(--accent);
+  color: #1e1e2e;
+}
+
+.control-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.control-btn.secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.control-btn.secondary:hover {
+  background: #3e3f52;
+}
+
+.stats {
+  margin-bottom: 20px;
+  z-index: 1;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.tasks {
+  width: 100%;
+  z-index: 1;
+}
+
+.tasks h3 {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.tasks input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--surface);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.tasks input:focus {
+  border-color: var(--accent);
+}
+
+.tasks input::placeholder {
+  color: #6c7086;
+}
